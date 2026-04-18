@@ -1,12 +1,23 @@
 {
-  "name": "openclaw-provider-aws-polly",
+  "name": "openclaw-provider-aws-voice",
   "version": "0.1.0",
-  "description": "AWS Polly TTS provider for OpenClaw — neural and generative voice synthesis via Amazon Polly",
+  "description": "AWS Polly TTS + Transcribe STT providers for OpenClaw \u2014 complete AWS voice stack",
   "type": "module",
   "openclaw": {
-    "extensions": ["./index.js"]
+    "extensions": [
+      "./index.js"
+    ]
   },
-  "keywords": ["openclaw", "tts", "aws", "polly", "speech", "voice"],
+  "keywords": [
+    "openclaw",
+    "tts",
+    "stt",
+    "aws",
+    "polly",
+    "transcribe",
+    "speech",
+    "voice"
+  ],
   "author": "Brian Becker <agenticbrian@brian.im>",
   "license": "MIT",
   "repository": {
@@ -14,6 +25,7 @@
     "url": "https://github.com/agenticbrian/openclaw-provider-aws-polly.git"
   },
   "dependencies": {
-    "@aws-sdk/client-polly": "^3.1032.0"
+    "@aws-sdk/client-polly": "^3.1032.0",
+    "@aws-sdk/client-transcribe-streaming": "^3.1032.0"
   }
 }

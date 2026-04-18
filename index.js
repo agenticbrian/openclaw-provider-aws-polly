@@ -1,4 +1,5 @@
 import { PollyClient, SynthesizeSpeechCommand, DescribeVoicesCommand } from '@aws-sdk/client-polly';
+import { AWSTranscribeSTTProvider } from './transcribe-stt.js';
 
 const DEFAULT_VOICE = 'Matthew';
 const DEFAULT_ENGINE = 'neural';
@@ -147,11 +148,31 @@ function buildPollyProvider() {
   };
 }
 
+export { AWSTranscribeSTTProvider };
+
 export default {
   id: 'aws-polly',
-  name: 'AWS Polly Speech',
-  description: 'Amazon Polly TTS provider for OpenClaw — neural and generative voice synthesis',
+  name: 'AWS Voice (Polly TTS + Transcribe STT)',
+  description: 'Amazon Polly TTS and Transcribe STT providers for OpenClaw',
   register(api) {
     api.registerSpeechProvider(buildPollyProvider());
+
+    // Patch voice-call plugin's STT provider if configured for aws-transcribe.
+    // The voice-call plugin hardcodes OpenAI Realtime STT. This hook intercepts
+    // the media stream handler initialization and swaps in AWS Transcribe.
+    api.on('plugin.voice-call.ready', (event) => {
+      const config = event?.config?.streaming;
+      if (config?.provider === 'aws-transcribe' || config?.sttProvider === 'aws-transcribe') {
+        const provider = new AWSTranscribeSTTProvider({
+          region: config?.providers?.['aws-transcribe']?.region || 'us-east-1',
+          languageCode: config?.providers?.['aws-transcribe']?.languageCode || 'en-US',
+          silenceDurationMs: config?.silenceDurationMs ?? 800,
+        });
+        if (event.mediaStreamHandler) {
+          event.mediaStreamHandler.config.sttProvider = provider;
+          console.log('[aws-polly] AWS Transcribe STT provider injected');
+        }
+      }
+    });
   },
 };

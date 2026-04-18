@@ -1,15 +1,27 @@
-# openclaw-provider-aws-polly
+# openclaw-provider-aws-voice
 
-AWS Polly TTS provider for [OpenClaw](https://openclaw.ai) — neural and generative voice synthesis via Amazon Polly.
+AWS Polly TTS + Transcribe STT providers for [OpenClaw](https://openclaw.ai) — complete AWS voice stack.
 
 ## Features
 
+### TTS (Amazon Polly)
 - **Neural voices** — natural-sounding speech (20+ English voices)
 - **Generative voices** — context-aware, most natural (11 English voices, newest engine)
 - **Telephony support** — PCM output for voice-call plugin (Twilio/Telnyx/Plivo)
 - **SSML support** — automatic detection of `<speak>` tags
 - **Voice listing** — enumerate available voices by engine and language
+
+### STT (Amazon Transcribe Streaming)
+- **Real-time streaming** — HTTP/2 bidirectional streaming transcription
+- **mu-law decoding** — automatic conversion from Twilio's mu-law to PCM for Transcribe
+- **Speech detection** — infers speech start/stop from transcription activity
+- **Partial results** — streams interim transcripts for low-latency feedback
+- **Silence handling** — configurable silence duration threshold with auto-finalization
+- **Auto-reconnect** — exponential backoff reconnection on stream failures
+
+### Shared
 - **AWS credential chain** — uses environment variables, profiles, or explicit keys
+- **Free tier friendly** — Polly 5M chars/month, Transcribe has free tier too
 
 ## Installation
 
