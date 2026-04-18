@@ -1,0 +1,11 @@
+{
+  "id": "aws-polly",
+  "contracts": {
+    "speechProviders": ["polly"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
